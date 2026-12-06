@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: IAM permission for Lambda to read QA reports from S3
+
+Parameters:
+  LambdaExecutionRoleName:
+    Type: String
+    Default: qa-report-processor-role-py6i8bh6
+
+Resources:
+  LambdaS3ReadPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: QAReportsS3ReadAccessCFN
+      Roles:
+        - !Ref LambdaExecutionRoleName
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: ReadQAReportsFromS3
+            Effect: Allow
+            Action:
+              - s3:GetObject
+            Resource: arn:aws:s3:::qa-automation-reports-123/*
