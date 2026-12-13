@@ -5,3 +5,5 @@ Playwright test reports are uploaded to Amazon S3 through GitHub Actions using A
 Report processing: Lambda extracts JUnit test results from S3.
 
 CloudFormation IAM policy migration verified.
+
+CloudFormation IAM policy migration verified.
