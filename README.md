@@ -9,3 +9,5 @@ CloudFormation IAM policy migration verified.
 CloudFormation IAM policy migration verified.
 
 Add Docker image build and ECR publishing
+
+Update ECR permissions for image publishing
