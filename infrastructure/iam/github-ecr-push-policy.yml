@@ -1,3 +1,4 @@
+
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Allow GitHub Actions to push images to Amazon ECR
 
@@ -22,6 +23,7 @@ Resources:
             Action:
               - ecr:BatchCheckLayerAvailability
               - ecr:BatchGetImage
+              - ecr:GetDownloadUrlForLayer
               - ecr:InitiateLayerUpload
               - ecr:UploadLayerPart
               - ecr:CompleteLayerUpload
