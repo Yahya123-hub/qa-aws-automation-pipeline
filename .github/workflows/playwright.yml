@@ -57,6 +57,29 @@ jobs:
           role-to-assume: arn:aws:iam::670341164156:role/GitHubActionsQAReportsRole
           aws-region: ap-south-1
 
+      - name: Login to Amazon ECR
+        id: ecr-login
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.aws-credentials.outcome == 'success'
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker image
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.aws-credentials.outcome == 'success'
+        env:
+          ECR_REGISTRY: ${{ steps.ecr-login.outputs.registry }}
+          ECR_REPOSITORY: qa-automation-tests
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+
+      - name: Push Docker image to ECR
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.aws-credentials.outcome == 'success'
+        env:
+          ECR_REGISTRY: ${{ steps.ecr-login.outputs.registry }}
+          ECR_REPOSITORY: qa-automation-tests
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
       - name: Upload reports to S3
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.aws-credentials.outcome == 'success'
         run: |
